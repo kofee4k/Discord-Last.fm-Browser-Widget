@@ -12,7 +12,7 @@ It does not ask for or read Last.fm passwords, cookies, or API keys. If Last.fm 
 2. Open `chrome://extensions`, enable **Developer mode**, choose **Load unpacked**, and select this bundle's `extension` folder.
 3. Copy the extension ID shown on its card.
 4. In PowerShell, run `install-host.ps1`, paste that ID, and allow the script to register the local host under your Windows user account.
-5. Open a Last.fm profile or library page in Chrome, click the extension, then choose **Снять данные страницы**.
+5. Open a Last.fm profile or library page in Chrome, click the extension, then choose **Capture page data**.
 6. Repeat on the loved tracks page and on the album and track chart pages. Select the period you want before capturing each chart. Captures are saved as separate pages in one JSON collection.
 7. Check `%LOCALAPPDATA%\LastfmDiscordWidget\browser_profile.json` for the captured data.
 

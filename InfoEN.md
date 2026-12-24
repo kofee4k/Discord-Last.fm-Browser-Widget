@@ -77,7 +77,7 @@ needed.
 ### Capture data through Chrome
 
 1. Install the Last.fm Browser Bridge from the `browser_bridge` folder.
-2. Open your Last.fm profile or chart page in Chrome, select a chart period, and click **Снять данные страницы** in the extension.
+2. Open your Last.fm profile or chart page in Chrome, select a chart period, and click **Capture page data** in the extension.
 3. The app reads only captured Chrome pages. A Last.fm API key is not required; if an older config still contains one, the app removes that setting when it next saves the config.
 4. Total scrobbles, artists, scrobbling start date, and loved-track count come from the profile. Top track/album and their period labels come from the newest captured chart page.
 
