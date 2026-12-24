@@ -1,4 +1,5 @@
 # Discord Last.fm Widget
+![Widget preview](assets/WidgetPreview.png)
 
 A Windows tray app that reads Last.fm information from pages you open in Chrome and updates a custom Discord profile widget. It does not use a Last.fm API key. The browser bridge captures visible page data only after you click its button.
 

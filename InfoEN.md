@@ -98,7 +98,7 @@ Create exactly these 8 fields in the editor (`Widget → Sample Data → Add Fie
 | `num of days albums` | String | For example, `top album in 30 days` or `top album of all time` |
 | `num of days track` | String | For example, `top track in 7 days` or `top track of all time` |
 
-![SampleData](assets/WidgetSampleData.png)
+![SampleData](assets/WidgetDataExample.png)
  
 ⚠️ Important:
 - **All** fields must be type **String**, not Number — otherwise the data won't render (see "Known limitations")
