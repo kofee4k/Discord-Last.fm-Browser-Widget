@@ -1,8 +1,4 @@
-> [!NOTE]
->The original Last.fm API version is available in the [Discord-Last.fm-Widget repository](https://github.com/kofee4k/Discord-Last.fm-Widget).
-
 # Discord Last.fm Widget
-![Widget preview](assets/WidgetPreview.png)
 
 A Windows tray app that reads Last.fm information from pages you open in Chrome and updates a custom Discord profile widget. It does not use a Last.fm API key. The browser bridge captures visible page data only after you click its button.
 
@@ -51,11 +47,3 @@ See [BUILD_EXE_INSTRUCTIONS.md](BUILD_EXE_INSTRUCTIONS.md). The Chrome extension
 - Last.fm page markup can change. Parsing is best-effort and only covers data visible in captured pages.
 - Discord widget editing and its update endpoint are experimental/undocumented and may change.
 - The app must be running, and the computer awake, for scheduled widget updates.
-
-## Resources
-- [TroubleChute's Blog Post](https://hub.tcno.co/discord/widgets/)
-- [TroubleChute's YouTube video on Widgets](https://www.youtube.com/watch?v=CzOAaizTn)
-- [Chloe Cinders' Blog Post](https://chloecinders.com/blog/discord-widgets)
-- [No Text To Speech's YouTube video on Widgets](https://www.youtube.com/watch?v=gYv7D83u7yQ)
-- [Discord Developer Portal](https://discord.com/developers/applications)
-
