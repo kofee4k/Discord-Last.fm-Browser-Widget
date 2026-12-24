@@ -11,7 +11,7 @@ function readProfile() {
   const bodyText = document.body?.innerText || "";
 
   if (/client challenge|checking your browser|verify you are human/i.test(`${document.title}\n${bodyText.slice(0, 5000)}`)) {
-    return { error: "В этой вкладке Last.fm показывает проверку браузера, а не страницу профиля." };
+    return { error: "Last.fm is showing a browser check in this tab instead of the profile page." };
   }
 
   const clean = value => (value || "").replace(/\s+/g, " ").trim();
@@ -141,7 +141,7 @@ function readProfile() {
   }
   const captureKey = `${url.pathname}${url.search}::${selectedPeriod.map(item => item.value).join("|")}::${textHash.toString(16)}`;
 
-  if (!title && !bodyText.trim()) return { error: "На странице нет доступного содержимого профиля." };
+  if (!title && !bodyText.trim()) return { error: "No readable profile content was found on this page." };
   return {
     source: "browser_dom",
     username,
