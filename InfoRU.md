@@ -90,7 +90,7 @@ pythonw discord_lastfm_tray.py
 | `num of days albums` | String | Например, `top album in 30 days` или `top album of all time` |
 | `num of days track` | String | Например, `top track in 7 days` или `top track of all time` |
 
-![SampleData](assets/WidgetSampleData.png)
+![SampleData](assets/WidgetDataExample.png)
 
 ### Сбор данных через Chrome
 
