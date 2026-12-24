@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last.fm Widget Bridge</title>
+<style>
+  body { width: 280px; margin: 16px; font: 14px/1.45 system-ui, sans-serif; color: #242424; }
+  button { width: 100%; padding: 9px; border: 0; border-radius: 6px; background: #d51007; color: white; font-weight: 650; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: wait; }
+  #status { margin-top: 12px; overflow-wrap: anywhere; }
+</style>
+<h3>Last.fm → Discord Widget</h3>
+<p>Открой раздел Last.fm (профиль, библиотеку, Loved Tracks или топ за период) и нажми кнопку. Сохраняются только данные текущей страницы.</p>
+<button id="send">Снять данные страницы</button>
+<div id="status" role="status" aria-live="polite"></div>
+<script src="popup.js"></script>
+</html>

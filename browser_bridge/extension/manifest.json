@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Last.fm Widget Bridge",
+  "version": "0.1.0",
+  "description": "Reads visible data from the Last.fm profile tab after you press the button and sends it to the local widget app.",
+  "permissions": ["activeTab", "nativeMessaging", "scripting"],
+  "host_permissions": ["https://www.last.fm/user/*"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "Send Last.fm profile to widget",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.last.fm/user/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

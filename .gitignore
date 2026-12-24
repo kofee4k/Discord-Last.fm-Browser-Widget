@@ -1,0 +1,19 @@
+# Local credentials and browser data
+config.json
+browser_profile.json
+error.log
+
+# Python and packaging output
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+dist/
+*.spec
+
+# Editor and OS files
+.idea/
+.vscode/
+Thumbs.db
+Desktop.ini
