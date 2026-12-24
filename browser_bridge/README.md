@@ -1,4 +1,6 @@
 # Last.fm browser bridge
+![Widget preview](assets/ExtensionPreview1.png) 
+![Widget preview](assets/ExtensionPreview2.png)
 
 This Chrome extension reads the **currently visible DOM** of a Last.fm page only after the user presses its button. It passes the extracted JSON to a small local C# Native Messaging host, which saves it at:
 
