@@ -1,6 +1,6 @@
 # Last.fm browser bridge
-![ExtPrev1](assets/ExtensionPreview1.png)
-![ExtPrev2](assets/ExtensionPreview2.png)
+![ExtPrev1](assets/ExtensionPrev1.png)
+![ExtPrev2](assets/ExtensionPrev2.png)
 
 This Chrome extension reads the **currently visible DOM** of the main Last.fm user profile page only after the user presses its button. Do not capture from Library, Loved Tracks, or chart subpages: they may not contain the full profile data. The extension passes the extracted JSON to a small local C# Native Messaging host, which saves it at:
 
