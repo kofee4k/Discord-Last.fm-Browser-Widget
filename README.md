@@ -48,3 +48,10 @@ See [BUILD_EXE_INSTRUCTIONS.md](BUILD_EXE_INSTRUCTIONS.md). The Chrome extension
 - Last.fm page markup can change. Parsing is best-effort and only covers data visible in captured pages.
 - Discord widget editing and its update endpoint are experimental/undocumented and may change.
 - The app must be running, and the computer awake, for scheduled widget updates.
+
+## Resources
+- [TroubleChute's Blog Post](https://hub.tcno.co/discord/widgets/)
+- [TroubleChute's YouTube video on Widgets](https://www.youtube.com/watch?v=CzOAaizTn)
+- [Chloe Cinders' Blog Post](https://chloecinders.com/blog/discord-widgets)
+- [No Text To Speech's YouTube video on Widgets](https://www.youtube.com/watch?v=gYv7D83u7yQ)
+- [Discord Developer Portal](https://discord.com/developers/applications)
