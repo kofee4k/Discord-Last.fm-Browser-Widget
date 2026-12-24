@@ -10,9 +10,8 @@ Lives in the system tray next to the clock.
 
 ### Features
 
-- Automatic widget updates on a configurable interval
-- Enable/disable auto-update without restarting the app
-- Pick the interval right from the tray: 1 / 5 / 15 / 30 / 60 minutes
+- Sends a Discord update as soon as Chrome saves a new capture
+- Enable or disable pushes on new captures from the tray
 - "Update now" button — force an update outside the schedule
 - Tray icon tooltip showing your current scrobble count — quick way to
   check everything is working
@@ -55,7 +54,6 @@ opened automatically in your default editor — fill it in:
   "discord_application_id": "",
   "discord_user_id": "",
   "discord_bot_token": "",
-  "update_interval_minutes": 5,
   "enabled": true
 }
 ```
@@ -81,7 +79,7 @@ needed.
 3. The app reads only captured Chrome pages. A Last.fm API key is not required; if an older config still contains one, the app removes that setting when it next saves the config.
 4. Total scrobbles, artists, scrobbling start date, and loved-track count come from the profile. Top track/album and their period labels come from the newest captured chart page.
 
-The extension only captures when you click it. To refresh the data, capture a new page. Top track and album come from the newest chart page and its selected period. Unique track/album totals are filled only when Last.fm explicitly exposes them; otherwise the widget shows `—`. Discord credentials are still required to update the widget.
+The extension only captures when you click it. Each new capture triggers a Discord update while the tray app is running. Top track and album come from the newest chart page and its selected period. Unique track/album totals are filled only when Last.fm explicitly exposes them; otherwise the widget shows `—`. Discord credentials are still required to update the widget.
 
 ## Setting Up Fields in the Discord Widget Editor
  
@@ -100,7 +98,7 @@ Create exactly these 8 fields in the editor (`Widget → Sample Data → Add Fie
 | `num of days albums` | String | For example, `top album in 30 days` or `top album of all time` |
 | `num of days track` | String | For example, `top track in 7 days` or `top track of all time` |
 
-![SampleData](assets/WidgetDataExample.png)
+![SampleData](assets/WidgetSampleData.png)
  
 ⚠️ Important:
 - **All** fields must be type **String**, not Number — otherwise the data won't render (see "Known limitations")
@@ -111,8 +109,7 @@ Create exactly these 8 fields in the editor (`Widget → Sample Data → Add Fie
 
 - **Status** (top line, not clickable) — result of the last update:
   either a success summary or an error message
-- **Auto-update enabled** — checkbox, toggles on/off with one click
-- **Update interval** — submenu with preset minute values
+- **Push on new captures** — enable or disable pushes after a fresh browser capture
 - **Update now** — trigger an update immediately, skipping the timer
 - **Open settings (config.json)** — opens the settings file in your
   default editor

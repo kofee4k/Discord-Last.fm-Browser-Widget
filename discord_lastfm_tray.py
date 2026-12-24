@@ -33,16 +33,12 @@ DEFAULT_CONFIG = {
     "discord_application_id": "",
     "discord_user_id": "",
     "discord_bot_token": "",
-    "update_interval_minutes": 5,
     "enabled": True,
 }
 
 DISCORD_API_URL = (
     "https://discord.com/api/v9/applications/{app_id}/users/{user_id}/identities/0/profile"
 )
-
-AVAILABLE_INTERVALS = [1, 5, 15, 30, 60]
-
 
 def load_config():
     if not os.path.exists(CONFIG_PATH):
@@ -54,7 +50,7 @@ def load_config():
 
     merged = dict(DEFAULT_CONFIG)
     merged.update(cfg)
-    if "lastfm_api_key" in cfg or "lastfm_source" in cfg:
+    if any(key in cfg for key in ("lastfm_api_key", "lastfm_source", "update_interval_minutes")):
         save_config(merged)
     return merged
 
@@ -63,6 +59,7 @@ def save_config(cfg):
     cfg = dict(cfg)
     cfg.pop("lastfm_api_key", None)
     cfg.pop("lastfm_source", None)
+    cfg.pop("update_interval_minutes", None)
     with open(CONFIG_PATH, "w", encoding="utf-8") as f:
         json.dump(cfg, f, indent=2, ensure_ascii=False)
 
@@ -376,6 +373,15 @@ def config_is_complete(cfg):
     return all(cfg.get(key) for key in required)
 
 
+def browser_snapshot_signature(cfg):
+    path = os.path.expandvars(cfg.get("browser_profile_path") or BROWSER_PROFILE_PATH)
+    try:
+        stat = os.stat(path)
+    except OSError:
+        return None
+    return stat.st_mtime_ns, stat.st_size
+
+
 
 class Worker:
     def __init__(self, on_update=None):
@@ -397,28 +403,36 @@ class Worker:
         self._force_update_event.set()
 
     def _run(self):
+        last_snapshot_signature = None
         while not self._stop_event.is_set():
             cfg = load_config()
+            signature = browser_snapshot_signature(cfg)
+            capture_changed = signature is not None and signature != last_snapshot_signature
+            force_update = self._force_update_event.is_set()
+            self._force_update_event.clear()
 
             if cfg["enabled"] and config_is_complete(cfg):
-                try:
-                    stats = fetch_browser_stats(cfg)
-                    payload = build_payload(stats)
-                    update_discord_widget(cfg, payload)
-                    self.last_error = None
-                    scrobbles_label = f"{stats['scrobbles']:,}" if stats.get("scrobbles") is not None else "—"
-                    period_label = f" ({stats['chart_period']})" if stats.get("chart_period") else ""
-                    self.last_status = f"Updated: {scrobbles_label} scrobbles{period_label} | {stats.get('top_track') or '—'}"
-                    if self.on_update:
-                        self.on_update(f"Scrobbles: {scrobbles_label}")
-                except Exception as e:
-                    self.last_error = str(e)
-                    self.last_status = f"Error: {e}"
-                    log_error(format_exception_details(e))
-                    if self.on_update:
-                        self.on_update("Discord Last.fm Widget — update error")
+                if capture_changed or force_update:
+                    try:
+                        stats = fetch_browser_stats(cfg)
+                        payload = build_payload(stats)
+                        update_discord_widget(cfg, payload)
+                        self.last_error = None
+                        scrobbles_label = f"{stats['scrobbles']:,}" if stats.get("scrobbles") is not None else "—"
+                        period_label = f" ({stats['chart_period']})" if stats.get("chart_period") else ""
+                        self.last_status = f"Updated: {scrobbles_label} scrobbles{period_label} | {stats.get('top_track') or '—'}"
+                        if self.on_update:
+                            self.on_update(f"Scrobbles: {scrobbles_label}")
+                    except Exception as e:
+                        self.last_error = str(e)
+                        self.last_status = f"Error: {e}"
+                        log_error(format_exception_details(e))
+                        if self.on_update:
+                            self.on_update("Discord Last.fm Widget — update error")
+                else:
+                    self.last_status = "Waiting for a new browser capture..."
             elif not cfg["enabled"]:
-                self.last_status = "Auto-update disabled"
+                self.last_status = "Push on new captures disabled"
                 if self.on_update:
                     self.on_update("Discord Last.fm Widget — disabled")
             else:
@@ -426,9 +440,8 @@ class Worker:
                 if self.on_update:
                     self.on_update("Discord Last.fm Widget — not configured")
 
-            interval_seconds = max(1, cfg["update_interval_minutes"]) * 60
-            self._force_update_event.wait(timeout=interval_seconds)
-            self._force_update_event.clear()
+            last_snapshot_signature = signature
+            self._force_update_event.wait(timeout=0.5)
 
 
 def make_icon_image(active=True):
@@ -453,17 +466,9 @@ def build_menu(worker: Worker, icon: pystray.Icon):
         cfg_ = load_config()
         cfg_["enabled"] = not cfg_["enabled"]
         save_config(cfg_)
+        worker.force_update()
         icon.icon = make_icon_image(active=cfg_["enabled"])
         icon.menu = build_menu(worker, icon)
-
-    def make_interval_handler(minutes):
-        def handler(icon_, item):
-            cfg_ = load_config()
-            cfg_["update_interval_minutes"] = minutes
-            save_config(cfg_)
-            worker.force_update()
-            icon.menu = build_menu(worker, icon)
-        return handler
 
     def on_force_update(icon_, item):
         worker.force_update()
@@ -478,25 +483,14 @@ def build_menu(worker: Worker, icon: pystray.Icon):
         worker.stop()
         icon.stop()
 
-    interval_items = [
-        pystray.MenuItem(
-            f"{m} min",
-            make_interval_handler(m),
-            checked=lambda item, m=m: load_config()["update_interval_minutes"] == m,
-            radio=True,
-        )
-        for m in AVAILABLE_INTERVALS
-    ]
-
     return pystray.Menu(
         pystray.MenuItem(lambda item: worker.last_status, None, enabled=False),
         pystray.Menu.SEPARATOR,
         pystray.MenuItem(
-            "Auto-update enabled",
+            "Push on new captures",
             on_toggle_enabled,
             checked=lambda item: load_config()["enabled"],
         ),
-        pystray.MenuItem("Update interval", pystray.Menu(*interval_items)),
         pystray.MenuItem("Update now", on_force_update),
         pystray.Menu.SEPARATOR,
         pystray.MenuItem("Open settings (config.json)", on_open_config),

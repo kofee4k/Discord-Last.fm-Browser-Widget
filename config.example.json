@@ -4,6 +4,5 @@
   "discord_application_id": "",
   "discord_user_id": "",
   "discord_bot_token": "",
-  "update_interval_minutes": 5,
   "enabled": true
 }
