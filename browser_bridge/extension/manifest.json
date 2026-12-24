@@ -1,13 +1,13 @@
 {
   "manifest_version": 3,
   "name": "Last.fm Widget Bridge",
-  "version": "0.2.0",
-  "description": "Captures visible data from a Last.fm page after you click the button and sends it to the local widget app.",
+  "version": "0.3.0",
+  "description": "Captures data from your main Last.fm profile page after you click the button and sends it to the local widget app.",
   "permissions": ["activeTab", "nativeMessaging", "scripting"],
   "host_permissions": ["https://www.last.fm/user/*"],
   "background": { "service_worker": "background.js" },
   "action": {
-    "default_title": "Capture Last.fm page for widget",
+    "default_title": "Capture main Last.fm profile for widget",
     "default_popup": "popup.html"
   },
   "content_scripts": [

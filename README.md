@@ -5,8 +5,7 @@ A Windows tray app that reads Last.fm information from pages you open in Chrome 
 
 ## Features
 
-- Reads profile totals, scrobbling start date, and loved-track count from captured Last.fm pages.
-- Reads top track, top album, and the selected chart periods from captured chart pages.
+- Reads profile totals, scrobbling start date, loved-track count, top track, and top album from the main Last.fm profile page.
 - Sends eight named string fields to the Discord widget.
 - Runs from the system tray and pushes an update whenever the Chrome extension saves a new capture.
 
@@ -14,7 +13,7 @@ A Windows tray app that reads Last.fm information from pages you open in Chrome 
 
 1. Download or clone this repository. Install Python 3.10+ and run `pip install -r requirements.txt`.
 2. Install the Chrome extension and native messaging host using [browser_bridge/README.md](browser_bridge/README.md).
-3. Open your Last.fm profile and chart pages in Chrome. Select the desired album and track periods and capture each page with the extension.
+3. Open your main Last.fm profile page (`https://www.last.fm/user/USERNAME`) in Chrome and capture it with the extension. Library, Loved Tracks, and chart subpages may not contain all the data.
 4. Run `python discord_lastfm_tray.py`. On first launch the app creates `config.json` and opens it. Fill in your Last.fm username and Discord application ID, user ID, and bot token. The browser capture path defaults to `%LOCALAPPDATA%\LastfmDiscordWidget\browser_profile.json`.
 5. In your Discord widget editor, create the eight string fields listed below. Use the exact names.
 
@@ -29,7 +28,7 @@ A Windows tray app that reads Last.fm information from pages you open in Chrome 
 | `num of days albums` | Selected period, such as `top album in 30 days` or `top album of all time` |
 | `num of days track` | Selected period, such as `top track in 7 days` or `top track of all time` |
 
-Capture a fresh page whenever you want to refresh Last.fm data. Each new capture triggers a Discord update immediately while the tray app is running. The app can only send data present in the saved captures. Discord credentials remain in the local `config.json`; do not commit that file.
+Capture the main profile page again whenever you want to refresh Last.fm data. Each new capture triggers a Discord update immediately while the tray app is running. Discord credentials remain in the local `config.json`; do not commit that file.
 
 ## Build a Windows executable
 
@@ -45,7 +44,7 @@ See [BUILD_EXE_INSTRUCTIONS.md](BUILD_EXE_INSTRUCTIONS.md). The Chrome extension
 
 ## Limitations
 
-- Last.fm page markup can change. Parsing is best-effort and only covers data visible in captured pages.
+- Last.fm profile markup can change. Parsing is best-effort and only covers data visible on the captured main profile page.
 - Discord widget editing and its update endpoint are experimental/undocumented and may change.
 - The app must be running, and the computer awake, for scheduled widget updates.
 

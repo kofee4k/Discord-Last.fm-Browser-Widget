@@ -75,11 +75,11 @@ needed.
 ### Capture data through Chrome
 
 1. Install the Last.fm Browser Bridge from the `browser_bridge` folder.
-2. Open your Last.fm profile or chart page in Chrome, select a chart period, and click **Capture page data** in the extension.
+2. Open your main Last.fm profile page (`https://www.last.fm/user/USERNAME`) in Chrome and click **Capture page data**. Do not capture from Library, Loved Tracks, or separate chart pages; they may not contain the full profile stats.
 3. The app reads only captured Chrome pages. A Last.fm API key is not required; if an older config still contains one, the app removes that setting when it next saves the config.
-4. Total scrobbles, artists, scrobbling start date, and loved-track count come from the profile. Top track/album and their period labels come from the newest captured chart page.
+4. Scrobbles, artists, scrobbling start date, loved-track count, and available top track/album data are read from the main profile page.
 
-The extension only captures when you click it. Each new capture triggers a Discord update while the tray app is running. Top track and album come from the newest chart page and its selected period. Unique track/album totals are filled only when Last.fm explicitly exposes them; otherwise the widget shows `—`. Discord credentials are still required to update the widget.
+The extension only captures when you click it. Each new capture of the main profile page triggers a Discord update while the tray app is running. Unique track/album totals are filled only when Last.fm explicitly exposes them; otherwise the widget shows `—`. Discord credentials are still required to update the widget.
 
 ## Setting Up Fields in the Discord Widget Editor
  

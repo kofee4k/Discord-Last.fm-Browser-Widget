@@ -6,8 +6,9 @@ button.addEventListener("click", async () => {
   status.textContent = "Reading the open page…";
   try {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-    if (!tab?.id || !tab.url?.startsWith("https://www.last.fm/user/")) {
-      throw new Error("First, open a Last.fm profile at www.last.fm/user/…");
+    const pageUrl = tab?.url ? new URL(tab.url) : null;
+    if (!tab?.id || pageUrl?.origin !== "https://www.last.fm" || !/^\/user\/[^/]+\/?$/.test(pageUrl.pathname)) {
+      throw new Error("Open your main Last.fm profile page at www.last.fm/user/username. Library, Loved Tracks, and chart pages are not supported.");
     }
     let profile;
     try {
