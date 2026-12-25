@@ -14,7 +14,7 @@ A Windows tray app that reads Last.fm information from pages you open in Chrome 
 1. Download or clone this repository. Install Python 3.10+ and run `pip install -r requirements.txt`.
 2. Install the Chrome extension and native messaging host using [browser_bridge/README.md](browser_bridge/README.md).
 3. Open your main Last.fm profile page (`https://www.last.fm/user/USERNAME`) in Chrome and capture it with the extension. Library, Loved Tracks, and chart subpages may not contain all the data.
-4. Run `python discord_lastfm_tray.py` or builded app in dist. On first launch the app creates `config.json` and opens it. Fill in your Last.fm username and Discord application ID, user ID, and bot token. The browser capture path defaults to `%LOCALAPPDATA%\LastfmDiscordWidget\browser_profile.json`.
+4. Run `python discord_lastfm_tray.py` or launch built app in dist. On first launch the app creates `config.json` and opens it. Fill in your Last.fm username and Discord application ID, user ID, and bot token. The browser capture path defaults to `%LOCALAPPDATA%\LastfmDiscordWidget\browser_profile.json`.
 5. In your Discord widget editor, create the eight string fields listed below. Use the exact names.
 
 | Field name | Value |
