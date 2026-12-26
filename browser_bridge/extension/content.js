@@ -174,7 +174,7 @@ function readProfile() {
 
 if (!globalThis.__lastfmBrowserBridgeListenerInstalled) {
   globalThis.__lastfmBrowserBridgeListenerInstalled = true;
-  chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+(globalThis.browser ?? globalThis.chrome).runtime.onMessage.addListener((message, _sender, sendResponse) => {
     if (message?.type === "READ_VISIBLE_PROFILE") sendResponse(readProfile());
   });
 }

@@ -7,8 +7,9 @@ host_name="com.kofee4k.lastfm_widget.json"
 
 rm -f "$config_root/google-chrome/NativeMessagingHosts/$host_name"
 rm -f "$config_root/chromium/NativeMessagingHosts/$host_name"
+rm -f "$HOME/.mozilla/native-messaging-hosts/$host_name"
 rm -f "$data_root/lastfm_widget_host.py"
 rmdir "$data_root" 2>/dev/null || true
 
-echo "Removed the Last.fm native host registration from Chrome and Chromium."
+echo "Removed the Last.fm native host registration from Chrome, Chromium, and Firefox."
 echo "Saved browser captures were left untouched."

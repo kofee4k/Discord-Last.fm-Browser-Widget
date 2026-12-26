@@ -2,14 +2,14 @@
 ![ExtPrev1](assets/ExtensionPrev1.png)
 ![ExtPrev2](assets/ExtensionPrev2.png)
 
-This Chrome extension reads the **currently visible DOM** of the main Last.fm user profile page only after the user presses its button. Do not capture from Library, Loved Tracks, or chart subpages: they may not contain the full profile data. The extension passes the extracted JSON to a local Native Messaging host (C# on Windows, Python on Linux), which saves it at:
+This browser extension reads the **currently visible DOM** of the main Last.fm user profile page only after the user presses its button. Do not capture from Library, Loved Tracks, or chart subpages: they may not contain the full profile data. It passes the extracted JSON to a local Native Messaging host (C# on Windows, Python on Linux), which saves it at:
 
 Windows: `%LOCALAPPDATA%\LastfmDiscordWidget\browser_profile.json`  
 Linux: `~/LastfmDiscordWidget/browser_profile.json`
 
 It does not ask for or read Last.fm passwords, cookies, or API keys. If Last.fm shows an anti-bot challenge in the tab, the extension reports that and stops.
 
-## Install
+## Chrome on Windows
 
 1. Run `build-host.ps1` from Windows PowerShell 5.1. It compiles the local C# host into `host\dist\lastfm_widget_host.exe` using the .NET Framework compiler.
 2. Open `chrome://extensions`, enable **Developer mode**, choose **Load unpacked**, and select this bundle's `extension` folder.
@@ -19,24 +19,31 @@ It does not ask for or read Last.fm passwords, cookies, or API keys. If Last.fm 
 5. Open your main profile page (`https://www.last.fm/user/USERNAME`) in Chrome, click the extension, then choose **Capture page data**. Do not use Library, Loved Tracks, or chart subpages.
 6. Check `%LOCALAPPDATA%\LastfmDiscordWidget\browser_profile.json` for the captured data.
 
-## Linux (Chrome or Chromium)
+## Firefox on Windows
 
-The Linux native messaging host is a Python script, so no compiler or Last.fm API key is needed. The setup below supports regular Chrome and Chromium installs that use the standard XDG configuration folders.
+1. In Firefox, open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, and select `browser_bridge/extension/manifest.json`.
+2. From this `browser_bridge` directory, run `install-host-firefox.ps1` in Windows PowerShell. It registers the Firefox native host using the extension ID declared in the manifest.
+3. Open your main Last.fm profile page and choose **Capture page data** in the extension.
 
-1. In `chrome://extensions`, enable **Developer mode**, choose **Load unpacked**, and select this bundle's `extension` folder.
-2. Copy the extension ID shown on its card.
-3. From this `browser_bridge` directory, run one of these commands with your extension ID:
+The Firefox temporary add-on is removed when Firefox closes. Load it again from `about:debugging` after restarting Firefox. The native host registration remains installed. A permanent Firefox installation requires a signed add-on package.
+
+## Linux (Chrome, Chromium, or Firefox)
+
+The Linux native messaging host is a Python script, so no compiler or Last.fm API key is needed. Chrome and Chromium use their standard XDG configuration folders; Firefox uses `~/.mozilla/native-messaging-hosts`.
+
+1. Load the extension in your browser: use `chrome://extensions` and **Load unpacked** for Chrome/Chromium, or `about:debugging#/runtime/this-firefox` and **Load Temporary Add-on** for Firefox.
+2. From this `browser_bridge` directory, run the matching command:
 
    ```bash
-   bash install-host-linux.sh chrome YOUR_EXTENSION_ID
-   # or
-   bash install-host-linux.sh chromium YOUR_EXTENSION_ID
+   bash install-host-linux.sh chrome YOUR_CHROME_EXTENSION_ID
+   bash install-host-linux.sh chromium YOUR_CHROMIUM_EXTENSION_ID
+   bash install-host-linux.sh firefox lastfm-widget-bridge@kofee4k
    ```
 
-4. Restart Chrome or Chromium, open your main Last.fm profile page, then click **Capture page data**.
-5. Captures are saved to `~/LastfmDiscordWidget/browser_profile.json`, which matches the Python app's default Linux path.
+3. Restart the browser, open your main Last.fm profile page, then click **Capture page data**.
+4. Captures are saved to `~/LastfmDiscordWidget/browser_profile.json`, which matches the Python app's default Linux path.
 
-The Python tray app must also be running on Linux to push the captured data to Discord. There is no prebuilt Linux app binary in this repository; run the app from source with Python and its dependencies. The Windows `.exe` and PowerShell installer are not used on Linux.
+The Python tray app must also be running on Linux to push captured data to Discord. There is no prebuilt Linux app binary in this repository; run the app from source with Python and its dependencies. The Windows `.exe` and PowerShell installers are not used on Linux. Firefox's temporary add-on must be loaded again after each browser restart.
 
 To remove the Linux native host registration and script, run:
 
@@ -56,9 +63,11 @@ The collector stores up to 20 snapshots for one username. Re-capturing the same 
 
 ## Remove
 
-Remove the extension in `chrome://extensions`. To unregister the host, run:
+Remove the extension in the browser's extension manager. To unregister the Windows Chrome host, run:
 
 ```powershell
 Remove-Item 'HKCU:\Software\Google\Chrome\NativeMessagingHosts\com.kofee4k.lastfm_widget' -Recurse
 Remove-Item "$env:LOCALAPPDATA\LastfmDiscordWidget" -Recurse
 ```
+
+For Firefox on Windows, run `uninstall-host-firefox.ps1`. On Linux, run `bash uninstall-host-linux.sh` to remove Chrome, Chromium, and Firefox native-host registrations.

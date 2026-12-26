@@ -1,19 +1,19 @@
 # Discord Last.fm Widget
 ![Widget preview](assets/WidgetPreview.png)
 
-A Windows tray app that reads Last.fm information from pages you open in Chrome and updates a custom Discord profile widget. It does not use a Last.fm API key. The browser bridge captures visible page data only after you click its button.
+A tray app with a Windows build and Linux source support that reads Last.fm information from the main profile page in Chrome or Firefox and updates a custom Discord profile widget. It does not use a Last.fm API key. The browser bridge captures visible page data only after you click its button.
 
 ## Features
 
 - Reads profile totals, scrobbling start date, loved-track count, top track, and top album from the main Last.fm profile page.
 - Sends eight named string fields to the Discord widget.
-- Runs from the system tray and pushes an update whenever the Chrome extension saves a new capture.
+- Runs from the system tray and pushes an update whenever the browser extension saves a new capture.
 
 ## Quick start
 
 1. Download or clone this repository. Install Python 3.10+ and run `pip install -r requirements.txt`.
-2. Install the Chrome extension and native messaging host using [browser_bridge/README.md](browser_bridge/README.md).
-3. Open your main Last.fm profile page (`https://www.last.fm/user/USERNAME`) in Chrome and capture it with the extension. Library, Loved Tracks, and chart subpages may not contain all the data.
+2. Install the browser extension and native messaging host using [browser_bridge/README.md](browser_bridge/README.md). Chrome and Firefox are supported.
+3. Open your main Last.fm profile page (`https://www.last.fm/user/USERNAME`) in Chrome or Firefox and capture it with the extension. Library, Loved Tracks, and chart subpages may not contain all the data.
 4. Run `python discord_lastfm_tray.py` or launch the Windows app from `dist`. On first launch the app creates `config.json` and opens it. Fill in your Last.fm username and Discord application ID, user ID, and bot token. The capture path defaults to `%LOCALAPPDATA%\LastfmDiscordWidget\browser_profile.json` on Windows and `~/LastfmDiscordWidget/browser_profile.json` on Linux.
 5. In your Discord widget editor, create the eight string fields listed below. Use the exact names.
 
@@ -32,16 +32,16 @@ Capture the main profile page again whenever you want to refresh Last.fm data. E
 
 ## Build a Windows executable
 
-See [BUILD_EXE_INSTRUCTIONS.md](BUILD_EXE_INSTRUCTIONS.md). The Chrome extension and native host are installed separately and are required even when using the packaged app.
+See [BUILD_EXE_INSTRUCTIONS.md](BUILD_EXE_INSTRUCTIONS.md). The browser extension and native host are installed separately and are required even when using the packaged app.
 
 ## Linux browser bridge
 
-Linux users can install the Chrome or Chromium native messaging host with the scripts in [browser_bridge](browser_bridge/README.md#linux-chrome-or-chromium). The Windows `.exe` and PowerShell installer do not run on Linux. Run the tray app from Python source there.
+Linux users can install the Chrome, Chromium, or Firefox native messaging host with the scripts in [browser_bridge](browser_bridge/README.md#linux-chrome-chromium-or-firefox). The Windows `.exe` and PowerShell installers do not run on Linux. Run the tray app from Python source there.
 
 ## Repository layout
 
 - `discord_lastfm_tray.py` — tray app and Discord updater
-- `browser_bridge/` — Chrome extension and native messaging host source
+- `browser_bridge/` — cross-browser extension and native messaging host source
 - `InfoRU.md` / `InfoEN.md` — detailed setup guides
 - `config.example.json` — safe config template with empty credentials
 - `assets/`, `icons/` — widget preview and app artwork
@@ -50,7 +50,7 @@ Linux users can install the Chrome or Chromium native messaging host with the sc
 
 - Last.fm profile markup can change. Parsing is best-effort and only covers data visible on the captured main profile page.
 - Discord widget editing and its update endpoint are experimental/undocumented and may change.
-- The app must be running, and the computer awake, for scheduled widget updates.
+- The app must be running, and the computer awake, for widget updates.
 
 ## Resources
 - [TroubleChute's Blog Post](https://hub.tcno.co/discord/widgets/)

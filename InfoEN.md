@@ -2,15 +2,15 @@
 
 # Discord Last.fm Widget
 
-A Windows tray app that pulls stats from Last.fm (scrobbles, artists,
-tracks, albums, top track, top album) and automatically pushes them into
+A tray app with a Windows build and Linux source setup that reads stats from Last.fm (scrobbles, artists,
+tracks, albums, top track, top album) and pushes them into
 a custom Discord profile widget.
 
 Lives in the system tray next to the clock.
 
 ### Features
 
-- Sends a Discord update as soon as Chrome saves a new capture
+- Sends a Discord update as soon as the browser saves a new capture
 - Enable or disable pushes on new captures from the tray
 - "Update now" button — force an update outside the schedule
 - Tray icon tooltip showing your current scrobble count — quick way to
@@ -71,18 +71,18 @@ needed.
 - **discord_bot_token** — the bot token from the Bot tab of your
   application in the Developer Portal
 
-### Capture data through Chrome
+### Capture data through Chrome or Firefox
 
-1. Install the Last.fm Browser Bridge from the `browser_bridge` folder.
-2. Open your main Last.fm profile page (`https://www.last.fm/user/USERNAME`) in Chrome and click **Capture page data**. Do not capture from Library, Loved Tracks, or separate chart pages; they may not contain the full profile stats.
-3. The app reads only captured Chrome pages. A Last.fm API key is not required; if an older config still contains one, the app removes that setting when it next saves the config.
+1. Install the Last.fm Browser Bridge from the `browser_bridge` folder, following the instructions for Chrome or Firefox.
+2. Open your main Last.fm profile page (`https://www.last.fm/user/USERNAME`) in Chrome or Firefox and click **Capture page data**. Do not capture from Library, Loved Tracks, or separate chart pages; they may not contain the full profile stats.
+3. The app reads only captured browser pages. A Last.fm API key is not required; if an older config still contains one, the app removes that setting when it next saves the config.
 4. Scrobbles, artists, scrobbling start date, loved-track count, and available top track/album data are read from the main profile page.
 
 The extension only captures when you click it. Each new capture of the main profile page triggers a Discord update while the tray app is running. Unique track/album totals are filled only when Last.fm explicitly exposes them; otherwise the widget shows `—`. Discord credentials are still required to update the widget.
 
 ### Linux browser bridge
 
-Linux users can install the Python native messaging host for Chrome or Chromium by following the Linux section in `browser_bridge/README.md`. Run `discord_lastfm_tray.py` from Python on Linux; the packaged `.exe` and PowerShell host installer are Windows-only.
+Linux users can install the Python native messaging host for Chrome, Chromium, or Firefox by following the Linux section in `browser_bridge/README.md`. Run `discord_lastfm_tray.py` from Python on Linux; the packaged `.exe` and PowerShell host installers are Windows-only.
 
 ## Setting Up Fields in the Discord Widget Editor
  
@@ -145,7 +145,7 @@ if you're running it via `python`/`pythonw`).
 2. Real data is pushed with a PATCH request to
    `https://discord.com/api/v9/applications/{app_id}/users/{user_id}/identities/0/profile`
    with a body like `{"data": {"dynamic": [{"type": 1, "name": "...", "value": "..."}]}}`
-3. Every N minutes the app reads the latest JSON snapshot saved by the Chrome extension and sends those values to the Discord endpoint
+3. Whenever the browser bridge saves a new JSON snapshot, the app reads it and sends the values to the Discord endpoint
 
 ### Known limitations
 
