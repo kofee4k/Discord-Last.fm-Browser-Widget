@@ -27,6 +27,23 @@ It does not ask for or read Last.fm passwords, cookies, or API keys. If Last.fm 
 
 The Firefox temporary add-on is removed when Firefox closes. Load it again from `about:debugging` after restarting Firefox. The native host registration remains installed. A permanent Firefox installation requires a signed add-on package.
 
+### Permanent Firefox install
+
+Regular Firefox only installs add-ons signed by Mozilla. You can get a signed package without listing the extension publicly:
+
+1. From the repository root, build an XPI package:
+
+   ```powershell
+   py browser_bridge\build-firefox-xpi.py
+   ```
+
+   The unsigned package is created in `browser_bridge\dist`.
+2. Sign in to the [AMO Developer Hub](https://addons.mozilla.org/developers/) and submit the XPI using the **unlisted/self-distribution** option. Keep the existing add-on ID `lastfm-widget-bridge@kofee4k`.
+3. Download the signed XPI from AMO. In Firefox, open `about:addons`, open the gear menu, and choose **Install Add-on From File**.
+4. Install the native host for the same machine using `install-host-firefox.ps1` on Windows or `install-host-linux.sh firefox lastfm-widget-bridge@kofee4k` on Linux.
+
+Unlisted means the add-on is signed but does not appear in the public AMO directory. Users can install it from the signed XPI. Updates must be signed and installed again unless you set up a self-hosted update URL.
+
 ## Linux (Chrome, Chromium, or Firefox)
 
 The Linux native messaging host is a Python script, so no compiler or Last.fm API key is needed. Chrome and Chromium use their standard XDG configuration folders; Firefox uses `~/.mozilla/native-messaging-hosts`.

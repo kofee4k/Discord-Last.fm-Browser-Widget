@@ -38,6 +38,8 @@ See [BUILD_EXE_INSTRUCTIONS.md](BUILD_EXE_INSTRUCTIONS.md). The browser extensio
 
 Linux users can install the Chrome, Chromium, or Firefox native messaging host with the scripts in [browser_bridge](browser_bridge/README.md#linux-chrome-chromium-or-firefox). The Windows `.exe` and PowerShell installers do not run on Linux. Run the tray app from Python source there.
 
+For a Firefox install that survives browser restarts, build and submit a signed unlisted XPI as described in [browser_bridge/README.md](browser_bridge/README.md#permanent-firefox-install).
+
 ## Repository layout
 
 - `discord_lastfm_tray.py` — tray app and Discord updater
