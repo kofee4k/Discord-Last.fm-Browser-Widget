@@ -6,6 +6,7 @@ error.log
 # Python and packaging output
 __pycache__/
 *.py[cod]
+*.exe
 .venv/
 venv/
 build/
