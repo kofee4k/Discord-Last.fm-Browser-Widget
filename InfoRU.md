@@ -50,7 +50,6 @@ pythonw discord_lastfm_tray.py
 ```json
 {
   "lastfm_username": "",
-  "browser_profile_path": "%LOCALAPPDATA%\\LastfmDiscordWidget\\browser_profile.json",
   "discord_application_id": "",
   "discord_user_id": "",
   "discord_bot_token": "",
@@ -64,7 +63,7 @@ pythonw discord_lastfm_tray.py
 #### Откуда взять эти значения
 
 - **lastfm_username** — твой юзернейм на last.fm
-- **browser_profile_path** — путь к JSON-файлу расширения; по умолчанию `%LOCALAPPDATA%\\LastfmDiscordWidget\\browser_profile.json`
+- **browser_profile_path** — необязательный путь к JSON-файлу расширения; если поле не задано, Windows использует `%LOCALAPPDATA%\\LastfmDiscordWidget\\browser_profile.json`, Linux — `~/LastfmDiscordWidget/browser_profile.json`
 - **discord_application_id** — ID приложения из Discord Developer Portal
 - **discord_user_id** — твой Discord User ID (Settings → Advanced →
   Developer Mode, потом правый клик на своём профиле → Copy User ID)
@@ -98,6 +97,10 @@ pythonw discord_lastfm_tray.py
 4. Скробблы, артисты, дата начала, число Loved Tracks и доступные топ-трек/альбом читаются с главной страницы профиля.
 
 Каждый новый снимок главной страницы профиля сразу запускает отправку данных в Discord, пока приложение работает. Чтобы обновить значения, снова сними главную страницу профиля. Уникальные числа треков/альбомов заполняются, только если Last.fm явно показал их; иначе будет `—`. В виджете Discord всё равно нужны Discord credentials из `config.json`.
+
+### Linux bridge
+
+Для Chrome или Chromium в Linux используй Python native messaging host и инструкции в Linux-разделе `browser_bridge/README.md`. Само приложение запускай из исходников через Python: Windows `.exe` и PowerShell-установщик на Linux не работают.
  
 ⚠️ Важно:
 - Тип у **всех** полей должен быть **String**, а не Number — иначе данные не отрендерятся (см. раздел "Известные ограничения")

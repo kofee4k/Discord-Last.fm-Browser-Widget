@@ -50,7 +50,6 @@ opened automatically in your default editor — fill it in:
 ```json
 {
   "lastfm_username": "",
-  "browser_profile_path": "%LOCALAPPDATA%\\LastfmDiscordWidget\\browser_profile.json",
   "discord_application_id": "",
   "discord_user_id": "",
   "discord_bot_token": "",
@@ -64,7 +63,7 @@ needed.
 #### Where to get these values
 
 - **lastfm_username** — your Last.fm username
-- **browser_profile_path** — extension JSON path; defaults to `%LOCALAPPDATA%\\LastfmDiscordWidget\\browser_profile.json`
+- **browser_profile_path** — optional extension JSON path; if omitted, Windows uses `%LOCALAPPDATA%\\LastfmDiscordWidget\\browser_profile.json` and Linux uses `~/LastfmDiscordWidget/browser_profile.json`
 - **discord_application_id** — your application's ID from the Discord
   Developer Portal
 - **discord_user_id** — your Discord User ID (Settings → Advanced →
@@ -80,6 +79,10 @@ needed.
 4. Scrobbles, artists, scrobbling start date, loved-track count, and available top track/album data are read from the main profile page.
 
 The extension only captures when you click it. Each new capture of the main profile page triggers a Discord update while the tray app is running. Unique track/album totals are filled only when Last.fm explicitly exposes them; otherwise the widget shows `—`. Discord credentials are still required to update the widget.
+
+### Linux browser bridge
+
+Linux users can install the Python native messaging host for Chrome or Chromium by following the Linux section in `browser_bridge/README.md`. Run `discord_lastfm_tray.py` from Python on Linux; the packaged `.exe` and PowerShell host installer are Windows-only.
 
 ## Setting Up Fields in the Discord Widget Editor
  
